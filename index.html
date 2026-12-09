@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, maximum-scale=1">
+  <meta name="theme-color" content="#0f766e">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <title>Deudas CO · Seguimiento Diario</title>
+  <link rel="manifest" href="./manifest.json">
+  <link rel="icon" type="image/png" sizes="192x192" href="./icon-192.png">
+  <link rel="icon" type="image/svg+xml" href="./icon.svg">
+  <link rel="apple-touch-icon" sizes="180x180" href="./apple-touch-icon.png">
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+  <div class="app-shell">
+    <!-- Top Header -->
+    <header class="topbar">
+      <div class="topbar-left">
+        <div class="brand-dot" aria-hidden="true"></div>
+        <div>
+          <h1 class="topbar-title">Deudas CO</h1>
+          <p class="topbar-subtitle" id="saveStatusText">Guardado local activo</p>
+        </div>
+      </div>
+      <div class="topbar-actions">
+        <button class="icon-btn" id="themeToggleBtn" type="button" aria-label="Cambiar tema" title="Cambiar tema">
+          <span id="themeIcon">🌙</span>
+        </button>
+      </div>
+    </header>
+
+    <!-- Main Scrollable Content -->
+    <main class="main-content" id="mainContent">
+      <section class="view active" id="view-hoy" aria-label="Resumen de hoy"></section>
+      <section class="view" id="view-deudas" aria-label="Mis deudas"></section>
+      <section class="view" id="view-calendario" aria-label="Calendario de Colombia"></section>
+      <section class="view" id="view-plan" aria-label="Plan recomendado y datos"></section>
+    </main>
+
+    <!-- Bottom Tab Navigation -->
+    <nav class="bottom-nav" aria-label="Navegación principal">
+      <button class="nav-item active" data-tab="hoy" type="button">
+        <span class="nav-icon" aria-hidden="true">☀️</span>
+        <span class="nav-label">Hoy</span>
+      </button>
+      <button class="nav-item" data-tab="deudas" type="button">
+        <span class="nav-icon" aria-hidden="true">💳</span>
+        <span class="nav-label">Deudas</span>
+      </button>
+      <button class="nav-item" data-tab="calendario" type="button">
+        <span class="nav-icon" aria-hidden="true">📅</span>
+        <span class="nav-label">Calendario</span>
+      </button>
+      <button class="nav-item" data-tab="plan" type="button">
+        <span class="nav-icon" aria-hidden="true">🚀</span>
+        <span class="nav-label">Plan</span>
+      </button>
+    </nav>
+  </div>
+
+  <!-- Reusable Bottom Sheet / Modal -->
+  <div class="sheet-backdrop" id="sheetBackdrop" hidden>
+    <div class="sheet" id="sheetPanel" role="dialog" aria-modal="true" aria-labelledby="sheetTitle">
+      <div class="sheet-handle" aria-hidden="true"></div>
+      <div class="sheet-header">
+        <h2 class="sheet-title" id="sheetTitle">Título</h2>
+        <button class="icon-btn small" id="sheetCloseBtn" type="button" aria-label="Cerrar">✕</button>
+      </div>
+      <div class="sheet-body" id="sheetBody"></div>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="./js/colombia-calendar.js"></script>
+  <script src="./js/storage.js"></script>
+  <script src="./js/finance.js"></script>
+  <script src="./js/app.js"></script>
+</body>
+</html>
